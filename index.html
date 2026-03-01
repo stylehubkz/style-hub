@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Style Hub</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  text-align: center;
+}
+
+header {
+  background: black;
+  color: white;
+  padding: 20px;
+}
+
+.products {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 20px;
+}
+
+.product {
+  background: white;
+  width: 320px;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.product img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.price {
+  font-size: 20px;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: black;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-right: 5px;
+}
+
+.btn:hover {
+  background: #444;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border: none;
+  font-size: 20px;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Style Hub</h1>
+</header>
+
+<section class="products">
+
+<!-- Nike Nokta -->
+<div class="product">
+<img src="Nike_Nokta.jpg">
+<h2>Nike Nokta</h2>
+<div class="price">14 990 ₸</div>
+<a class="btn" href="https://www.instagram.com/style_hub_balkhash?igsh=MWY2NDNseGp5ejU3aA==" target="_blank">Instagram</a>
+<a class="btn" href="https://wa.me/77052156934" target="_blank">WhatsApp</a>
+</div>
+
+<!-- Elite Bug -->
+<div class="product">
+<button class="slider-btn prev" onclick="changeElite(-1)">&#10094;</button>
+<button class="slider-btn next" onclick="changeElite(1)">&#10095;</button>
+<img id="eliteImg" src="Elite_bug_1.jpg">
+<h2>Elite Bug</h2>
+<div class="price">10 900 ₸</div>
+<a class="btn" href="https://www.instagram.com/style_hub_balkhash?igsh=MWY2NDNseGp5ejU3aA==" target="_blank">Instagram</a>
+<a class="btn" href="https://wa.me/77052156934" target="_blank">WhatsApp</a>
+</div>
+
+<!-- Essentials Long -->
+<div class="product">
+<button class="slider-btn prev" onclick="changeEssLong(-1)">&#10094;</button>
+<button class="slider-btn next" onclick="changeEssLong(1)">&#10095;</button>
+<img id="essLongImg" src="Essentials_long_1.jpg">
+<h2>Essentials</h2>
+<div class="price">11 990 ₸</div>
+<a class="btn" href="https://www.instagram.com/style_hub_balkhash?igsh=MWY2NDNseGp5ejU3aA==" target="_blank">Instagram</a>
+<a class="btn" href="https://wa.me/77052156934" target="_blank">WhatsApp</a>
+</div>
+
+<!-- Essentials Short -->
+<div class="product">
+<button class="slider-btn prev" onclick="changeEssShort(-1)">&#10094;</button>
+<button class="slider-btn next" onclick="changeEssShort(1)">&#10095;</button>
+<img id="essShortImg" src="Essentials_short_1.jpg">
+<h2>Essentials Short</h2>
+<div class="price">6 990 ₸</div>
+<a class="btn" href="https://www.instagram.com/style_hub_balkhash?igsh=MWY2NDNseGp5ejU3aA==" target="_blank">Instagram</a>
+<a class="btn" href="https://wa.me/77052156934" target="_blank">WhatsApp</a>
+</div>
+
+<!-- Galery Dept -->
+<div class="product">
+<button class="slider-btn prev" onclick="changeGallery(-1)">&#10094;</button>
+<button class="slider-btn next" onclick="changeGallery(1)">&#10095;</button>
+<img id="galleryImg" src="Galery_dept_1.jpg">
+<h2>Galery Dept</h2>
+<div class="price">16 490 ₸</div>
+<a class="btn" href="https://www.instagram.com/style_hub_balkhash?igsh=MWY2NDNseGp5ejU3aA==" target="_blank">Instagram</a>
+<a class="btn" href="https://wa.me/77052156934" target="_blank">WhatsApp</a>
+</div>
+
+</section>
+
+<script>
+/* Elite */
+const eliteImages = [
+'Elite_bug_1.jpg','Elite_bug_2.jpg','Elite_bug_3.jpg','Elite_bug_4.jpg',
+'Elite_bug_5.jpg','Elite_bug_6.jpg','Elite_bug_7.jpg','Elite_bug_8.jpg',
+'Elite_bug_9.jpg','Elite_bug_10.jpg'
+];
+let eliteIndex = 0;
+function changeElite(step){
+eliteIndex=(eliteIndex+step+eliteImages.length)%eliteImages.length;
+document.getElementById("eliteImg").src=eliteImages[eliteIndex];
+}
+
+/* Essentials Long */
+const essLongImages=[
+'Essentials_long_1.jpg','Essentials_long_2.jpg',
+'Essentials_long_3.jpg','Essentials_long_4.jpg'
+];
+let essLongIndex=0;
+function changeEssLong(step){
+essLongIndex=(essLongIndex+step+essLongImages.length)%essLongImages.length;
+document.getElementById("essLongImg").src=essLongImages[essLongIndex];
+}
+
+/* Essentials Short */
+const essShortImages=[
+'Essentials_short_1.jpg','Essentials_short_2.jpg',
+'Essentials_short_3.jpg','Essentials_short_4.jpg'
+];
+let essShortIndex=0;
+function changeEssShort(step){
+essShortIndex=(essShortIndex+step+essShortImages.length)%essShortImages.length;
+document.getElementById("essShortImg").src=essShortImages[essShortIndex];
+}
+
+/* Galery Dept */
+const galleryImages = [
+'Galery_dept_1.jpg','Galery_dept_2.jpg','Galery_dept_3.jpg','Galery_dept_4.jpg',
+'Galery_dept_5.jpg','Galery_dept_6.jpg','Galery_dept_7.jpg','Galery_dept_8.jpg',
+'Galery_dept_9.jpg','Galery_dept_10.jpg','Galery_dept_11.jpg','Galery_dept_12.jpg',
+'Galery_dept_13.jpg','Galery_dept_14.jpg','Galery_dept_15.jpg','Galery_dept_16.jpg',
+'Galery_dept_17.jpg'
+];
+
+let galleryIndex = 0;
+
+function changeGallery(step){
+galleryIndex = (galleryIndex + step + galleryImages.length) % galleryImages.length;
+document.getElementById("galleryImg").src = galleryImages[galleryIndex];
+}
+</script>
+
+</body>
+</html>
